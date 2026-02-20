@@ -1,0 +1,55 @@
+;=====================================================================
+;  DEF File For "Yuri"               	                   Made By H"
+;                                       Ver. 1.00          
+;=====================================================================
+; Player Information
+[Info]
+name    = "Yuri Sakazaki"
+displayname = "Yuri"
+versiondate = 03,03,2024
+mugenversion = 1.1
+author = "HÅh"
+LocalCoord = 320,240
+pal.defaults= 4,5,6,1,2,3,10,11,12,7,8,9
+
+; Files for the Player
+[Files]
+cmd     = kof98_yuri.cmd
+cns     = kof98_yuri-C.txt	;Constants
+st      = kof98_yuri-N.cns	;States (Normal)
+st1     = kof98_yuri-S.cns	;States (Special)
+st2     = kof98_yuri-H.cns	;States (Hyper)
+st3     = KOF98-common.cns
+st4     = config.txt
+stcommon = common1.cns	;Common states (in data/)
+sprite  = kof98_yuri.sff	;Sprite
+anim    = kof98_yuri.air	;Animation
+sound   = kof98_yuri.snd	;Sound
+pal1    = pal/yuri01.act
+pal2    = pal/yuri02.act
+pal3    = pal/yuri03.act
+pal4    = pal/yuri04.act
+pal5    = pal/yuri05.act
+pal6    = pal/yuri06.act
+pal7    = pal/yuri07.act
+pal8    = pal/yuri08.act
+pal9    = pal/yuri09.act
+pal10   = pal/yuri10.act
+pal11   = pal/yuri11.act
+pal12   = pal/yuri12.act
+
+
+[Palette Keymap]
+x = 1 ;Press button X to select palette 1, etc.
+y = 2
+z = 3
+a = 4
+b = 5
+c = 6
+x2 = 7
+y2 = 8
+z2 = 9
+a2 = 10
+b2 = 11
+c2 = 12
+

@@ -1,0 +1,91 @@
+;=====================================================================
+;  CNS File For "Yuri'98"	                         Made By H"  (edge)
+;=====================================================================
+
+;---------------------------------------------------------------------
+; Basic settings
+[Data]
+life = 1000          ; Life gauge, max value (default: 1000)
+power = 3000	     ; Power gauge, default: 1000
+attack = 100         ; Attack power (%)
+defence = 100        ; Defense (%)
+fall.defence_up = 50 ; Air combo correction rate (%)
+liedown.time = 20    ; Knockdown time
+airjuggle = 15        ; Air juggle
+sparkno = 2        ; Initial hit spark number
+guard.sparkno = 40 ; Initial guard spark number
+KO.echo = 0          ; KO voice echo (0: OFF, 1: ON)
+volume = 128          ; Character voice volume
+IntPersistIndex = 28
+FloatPersistIndex = 39
+
+[Size]
+xscale = 1           ; Horizontal size scale
+yscale = 1           ; Vertical size scale
+ground.back = 16     ; Character width (ground, back)
+ground.front = 16    ; Character width (ground, front)
+air.back = 12        ; Character width (air, back)
+air.front = 12       ; Character width (air, front)
+z.width = 10         ; Character width (z-axis)
+height = 50	     ; Character height (jump-over height)
+attack.width = 4,4   ;Default attack width: back, front
+attack.dist = 160    ;Default attack distance
+proj.attack.dist = 90;Default attack distance for projectiles
+proj.doscale = 0     ;Set to 1 to scale projectiles too   
+head.pos = 0,-90    ; Head position
+mid.pos = -5,-60     ; Body center position
+shadowoffset = 0     ; Character shadow offset
+
+[Velocity]
+walk.fwd  = 3.3		; Walk forward speed
+walk.back = -3.3		; Walk back speed
+run.fwd  = 6.5, 0		; Forward dash speed (hop step when y<0)
+run.back = -9,-5		; Back step speed (run when y=0)
+jump.neu = 0,-8		; Neutral jump speed
+jump.back = -3.5		; Back jump speed
+jump.fwd = 3.5		; Forward jump speed
+runjump.back = -5.2,-9	; Back jump speed (during dash)
+runjump.fwd = 5.2,-9		; Forward jump speed (during dash)
+airjump.neu = 0,0		; Air neutral jump speed
+airjump.back = 0,0		; Air back jump speed
+airjump.fwd = 0,0		; Air forward jump speed
+
+[Movement]
+airjump.num = 0       ; Number of air jumps
+airjump.height = 35  ; Minimum air jump height
+yaccel = .45	        ; Character gravity
+stand.friction = .85  ; Friction (standing)
+crouch.friction = .82 ; Friction (crouching)
+
+[ja.Quotes]
+victory1 = "チームワークは抜群ね！\n女性チームとは何度戦っても勉強になるわ！"
+victory2 = "勝負は勝負！\n負けたからってスネちゃダメよ！"
+victory3 = "リラックス、リラックス！\nそんなに肩に力入れてたら、そりゃ負けちゃうわよね"
+victory4 = "私を知らないなんて、無知にもほどがあるわよ！\nもー全く勉強不足だぞ！！"
+victory5 = "極限流は私がつぐわ！\nお兄ちゃん達には負けないッチよ！"
+
+;---------------------------------------------------------------------
+; Variable table
+; Character vars (10-29) & var(59)
+;	var(10) : Input buffer
+;	var(11) : Escape attack flag
+;	var(12) : Elapsed time counter
+;	var(13) : Slow processing
+;	var(14) : Hit count 1
+;	var(15) : Hit count 2
+;	Var(16) : Hien Rekkou type/count
+;	Var(17) : KO voice
+;	Var(18) : Helper juggle reset
+;	Var(19) : Mode (0: Normal 1: Another)
+;	Var(20) : Victory sequence
+;	Var(21) : 
+;	Var(22) : 
+;	Var(23) : 
+;	Var(24) : 
+;	Var(25) : 
+;	Var(26) : 
+;	Var(27) : 
+;	Var(28) : 
+;	var(29) : Strip KO flag
+;	Var(59) : CPU flag
+;---------------------------------------------------------------------

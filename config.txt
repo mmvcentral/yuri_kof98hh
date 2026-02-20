@@ -1,0 +1,140 @@
+; Initialize (at the start of the round)
+[Statedef 5900]
+type = S
+value = 0
+;===========================================================================
+; Do not change the above description
+;===========================================================================
+;---------------------------------------------------------------------
+; System settings
+[State 5900, Mode setting] 
+type = VarSet
+trigger1 = var(30) = 0 || MatchNo = 1 && RoundNo = 1
+var(30) = -1
+;-1: Selection available
+;1-2: System selection fixed (1: Advanced mode 2: Extra mode)
+;You can set the system by changing the numerical value.
+;-1: Mode selection available during intro
+
+;1~2: System selection fixed (1: Advanced mode 2: Extra mode)
+
+;You can set the mode by changing the numerical value.
+
+;---------------------------------------------------------------------
+; Victory screen character display image settings
+[State 5900, Victory screen character display image settings]
+type = VarSet
+trigger1 = MatchNo = 1
+var(41)= 1
+
+; The character image on the victory screen will change.
+
+;---------------------------------------------------------------------
+; Version-specific screen production settings
+[State 5900, For screen production]
+type = VarSet
+trigger1 = RoundNo = 1
+trigger1 = 1 || var(42) := 125
+
+var(50)= (GameWidth)*1000 + (GameHeight) ;[mugen var.1.0]
+;var(50)= (ScreenWidth)*1000 + (ScreenHeight) ;[mugen var.1.1b]
+
+;You can make it version-compatible by commenting out the non-applicable line with ";".
+;(If the version differs, the game will crash.)
+;You can make it compatible with the version, 
+;By commenting out the descriptions that do not apply with ";".
+;(If the version is different, the performance will be buggy or it will abend.)
+
+;---------------------------------------------------------------------
+; Power gauge position setting
+;------------------------ X-axis
+[State 5900, Power gauge position setting (X axis)]
+type = VarAdd
+trigger1 = RoundNo = 1
+trigger1 = 1 || var(43) := var(50)%1000-16
+
+var(42) = 0
+
+;------------------------ Y-axis
+[State 5900, Power gauge position setting (Y axis)]
+type = VarAdd
+trigger1 = RoundNo = 1
+
+var(43)= 0
+
+;You can set the power gauge position by changing the Var value.
+;[X-axis] +: Center, -: Outside [Y-axis] +: Bottom, -: Top
+;You can set the power gauge position by manipulating the Var(42-43) value.
+
+;[X-axis] +: Center, -: Outside [Y-axis] +: Bottom, -: Top
+
+;===========================================================================
+; Do not change the description below
+;===========================================================================
+[State 5900, VarSet(19)]
+type = VarSet
+trigger1 = Time = 0
+var(19) = IfElse((palno = [7,12]),1,0)
+
+[State 5900, VarSet(13)]
+type = VarSet
+triggerall = var(13) = 0
+trigger1 = P2Name = "ryo sakazaki" || P4Name = "ryo sakazaki" || P2Name = "ryo" || P4Name = "ryo"
+trigger2 = P2Name = "Takuma Sakazaki" || P4Name = "Takuma Sakazaki" || P2Name = "Takuma" || P4Name = "Takuma"
+trigger3 = P2Name = "Robert Garcia" || P4Name = "Robert Garcia" || P2Name = "Robert" || P4Name = "Robert"
+var(13) = 1
+
+[State 5900, 2]
+type = VarRangeSet
+trigger1 = roundno >= 1 
+first = 0
+last = 28
+value = 0
+
+[State 5900, 3]
+type = VarRangeSet
+trigger1 = roundno >= 1 
+first = 31
+last = 40
+value = 0
+
+[State 5900, 3]
+type = VarRangeSet
+trigger1 = roundno >= 1 
+first = 45
+last = 49
+value = 0
+
+[State 5900, 4]
+type = VarRangeSet
+trigger1 = roundno >= 1 
+first = 52
+last = 58
+value = 0
+
+[State 5900, 5]
+type     = VarRangeSet	
+trigger1 = roundno = 1	
+fvalue   = 0
+
+[state 190, groove]
+type = helper
+trigger1 = Time = 0 && var(30) = -1 && AILevel=0
+ID = 8000
+stateno = 8001+(Random=[0,499])
+postype = P1
+pos = 0,0
+name = "groove"
+ontop = 1
+bindtime = -1
+keyctrl = 1
+
+[State 5900, 4] ;Intro for round 1
+type = ChangeState
+trigger1 = roundno = 1
+value = 190
+
+[State 5900, 5] ;All other rounds
+type = ChangeState
+trigger1 = 1
+value = 0
